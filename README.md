@@ -17,7 +17,7 @@ CCVD_HAVE=$(for f in DONE.md .claude/settings.json .claude/agents/reviewer.md .c
 ```
 
 - If any of the four files already exist, line 2 copies nothing and lists them, and line 3 does nothing. Your files are neither overwritten nor silently skipped. See [If line 2 stopped](#if-line-2-stopped).
-- If your `.gitignore` ignores `.claude/`, `git add` in line 3 refuses the three `.claude/` files; add them with `git add -f`.
+- If your `.gitignore` ignores `.claude/`, `git add` in line 3 refuses the three `.claude/` files and the commit does not run; add them with `git add -f`, then run the `git commit -m …` part of line 3 again.
 - `DONE.md` is a sample (`npm test` and a form under `src/form/`). Replace it with your own done criteria and commit that before you start work.
 - After installing, watch it block once with your own eyes.
 
