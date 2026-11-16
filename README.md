@@ -23,7 +23,7 @@ CCVD_HAVE=$(for f in DONE.md .claude/settings.json .claude/agents/reviewer.md .c
 
 ### If line 2 stopped
 
-- `.claude/agents/reviewer.md`: the hook only passes on a verdict that this reviewer writes (`.review/verdict.json` in its format). A different agent named `reviewer` never writes it, so every turn with changes stays blocked. Rename yours (the file and its `name:`), or replace it with this one.
+- `.claude/agents/reviewer.md`: the hook only passes on a verdict that this reviewer writes (`.review/verdict.json` in its format). A different agent named `reviewer` never writes it, so every turn with changes stays blocked. Rename yours (the file and its `name:`; then `git add` the renamed file too, since the commit below names only the five files of this kit), or replace it with this one.
 - `.claude/settings.json`: add the `Stop` block from `"$CCVD/template/en/.claude/settings.json"` to yours by hand.
 - `DONE.md`, `.claude/hooks/require-review.py`: compare them with the template and decide which to keep.
 

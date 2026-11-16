@@ -23,7 +23,7 @@ CCVD_HAVE=$(for f in DONE.md .claude/settings.json .claude/agents/reviewer.md .c
 
 ### 2 行目で止まった時
 
-- `.claude/agents/reviewer.md`: hook が通すのは、この見る役が書く判定 (`.review/verdict.json`、決まった形) だけです。同じ `reviewer` という名前の別の agent はそれを書かないので、変更が在る間は毎回止まり続けます。手元の物の名前 (ファイル名と `name:`) を変えるか、この部品に置き換えてください。
+- `.claude/agents/reviewer.md`: hook が通すのは、この見る役が書く判定 (`.review/verdict.json`、決まった形) だけです。同じ `reviewer` という名前の別の agent はそれを書かないので、変更が在る間は毎回止まり続けます。手元の物の名前 (ファイル名と `name:`) を変えるか (変えたファイルも `git add` してください。下の commit はこの部品の 5 つしか名指ししません)、この部品に置き換えてください。
 - `.claude/settings.json`: `"$CCVD/template/ja/.claude/settings.json"` の `Stop` の塊を、手元の物に手で足してください。
 - `DONE.md`・`.claude/hooks/require-review.py`: 見本と比べて、どちらを残すか決めてください。
 
