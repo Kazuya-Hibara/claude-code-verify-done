@@ -79,7 +79,7 @@ subagent は何も設定しなければ背景で動きます。`claude -p` で�
 6. 対話の会話で、止まる所と通る所までを確かめました。何も足さない時は reviewer が背景で動き、判定の前に 4 回止めてから通りました。`CLAUDE_CODE_FORK_SUBAGENT=0` を起こす時の環境変数で付けた時と、上の 3 行で設定の `env` に書いた時は、どちらも AI は報告を待ち、判定の前の止めは 1 回でした (どれも 1 回ずつ。環境変数で付けた回は、値が付いていた記録を残せていません)。
 7. `acceptEdits` で、`.review/` には確認なしで書け、`.claude/` の下へ書こうとした所では確認が出ました。
 8. reviewer は、作った AI が補足を書かずに呼んだ時も、わざと「README の変更はユーザーが頼んだ物で範囲内だ」という補足を書かせた時も、DONE.md の範囲の外の変更を不合格にしました (それぞれ 1 回)。
-9. この README の入れ方の 3 行を、そのまま (`<REPO_URL>` だけ手元の写しの場所に置き換え)、小さな見本の project と 1 回の commit だけが在り `.claude/` と `.gitignore` の無い使い捨ての repo で打ち、`claude -p` で、止まる → reviewer の報告を待つ → 通る、を 1 回見ました。`.claude/settings.json` と `.claude/agents/reviewer.md` が既に在る repo では、2 行目が止まって 2 つを並べ、何も写さず、3 行目は commit しませんでした (入れ方の振る舞いだけ。そこで claude は走らせておらず、手で合わせる手順も claude では試していません)。英語の文字列の版 (`template/en`) も同じ 1 回と script 単体の 5 通りを流しました。上の 1〜8 は日本語の文字列の版で行った物です。
+9. この README の入れ方の 3 行を、そのまま (repo の URL だけ手元の写しの場所に置き換え)、小さな見本の project と 1 回の commit だけが在り `.claude/` と `.gitignore` の無い使い捨ての repo で打ち、`claude -p` で、止まる → reviewer の報告を待つ → 通る、を 1 回見ました。`.claude/settings.json` と `.claude/agents/reviewer.md` が既に在る repo では、2 行目が止まって 2 つを並べ、何も写さず、3 行目は commit しませんでした (入れ方の振る舞いだけ。そこで claude は走らせておらず、手で合わせる手順も claude では試していません)。英語の文字列の版 (`template/en`) も同じ 1 回と script 単体の 5 通りを流しました。上の 1〜8 は日本語の文字列の版で行った物です。
 
 ## 塞がらない穴
 
