@@ -4,14 +4,14 @@ Claude Code が「完了しました」と言うのに、実際には終わっ�
 作った AI とは別の見る役 (subagent) が DONE.md の条件を実物で確かめて合格を書くまで、AI は終われません (例外は下に書きます)。判定は model、強制は短い script です。
 全部は塞げません。作る AI が判定のファイルを自分で書いた時・script が落ちた時・AI が道具を呼ばないまま hook が 8 回続けて止めた後・git の外や 1 回も commit していない repo では、合格なしで終われます。git に未登録の新しいファイルは値の計算に入りません。詳しくは [塞がらない穴](#塞がらない穴)。
 
-[English](README.md) / 解説の記事: <ARTICLE_URL_JA>
+[English](README.md) / 解説の記事: https://www.automateaugment.com/ja/guides/ai-agent-verify-done
 
 ## 入れ方 (3 行)
 
 入れたい git repo の根で、作業ツリーがきれいで、1 回以上 commit が在る時に打ちます。git・python3・`shasum` が要ります (macOS でだけ試しています)。
 
 ```sh
-CCVD=$(mktemp -d)/claude-code-verify-done && git clone --depth 1 <REPO_URL> "$CCVD"
+CCVD=$(mktemp -d)/claude-code-verify-done && git clone --depth 1 https://github.com/Kazuya-Hibara/claude-code-verify-done.git "$CCVD"
 CCVD_HAVE=$(for f in DONE.md .claude/settings.json .claude/agents/reviewer.md .claude/hooks/require-review.py; do [ -e "$f" ] && echo "$f"; done); if [ -n "$CCVD_HAVE" ]; then echo "止めました。何も写していません。既に在る物:"; echo "$CCVD_HAVE"; else cp -R "$CCVD/template/ja/." . && printf '\n.review/\n' >> .gitignore; fi
 [ -z "$CCVD_HAVE" ] && git add DONE.md .gitignore .claude/settings.json .claude/agents/reviewer.md .claude/hooks/require-review.py && git commit -m "Claude Code の検品の部品を入れる"
 ```

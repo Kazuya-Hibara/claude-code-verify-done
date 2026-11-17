@@ -4,14 +4,14 @@ Claude Code says "Done" when the work isn't done. This adds a Stop hook that blo
 Claude can't end its turn until a separate reviewer subagent has checked the real files against your DONE.md and written PASS for the current diff (with the exceptions below). A model makes the call; a short script enforces it.
 It does not close every gap: Claude can still finish without a PASS if it writes the verdict file itself, if the hook script crashes, once the hook has blocked 8 times in a row with no tool calls in between, or outside git / before the first commit; new untracked files are not hashed. See [What this does not block](#what-this-does-not-block).
 
-[日本語](README.ja.md) / Write-up: <ARTICLE_URL_EN>
+[日本語](README.ja.md) / Write-up: https://www.automateaugment.com/en/guides/ai-agent-verify-done
 
 ## Install (3 lines)
 
 Run these from the root of the git repo you want to protect, with a clean working tree and at least one commit. Requires git, python3 and `shasum` (tested on macOS only).
 
 ```sh
-CCVD=$(mktemp -d)/claude-code-verify-done && git clone --depth 1 <REPO_URL> "$CCVD"
+CCVD=$(mktemp -d)/claude-code-verify-done && git clone --depth 1 https://github.com/Kazuya-Hibara/claude-code-verify-done.git "$CCVD"
 CCVD_HAVE=$(for f in DONE.md .claude/settings.json .claude/agents/reviewer.md .claude/hooks/require-review.py; do [ -e "$f" ] && echo "$f"; done); if [ -n "$CCVD_HAVE" ]; then echo "Stopped. Nothing was copied. Already in this repo:"; echo "$CCVD_HAVE"; else cp -R "$CCVD/template/en/." . && printf '\n.review/\n' >> .gitignore; fi
 [ -z "$CCVD_HAVE" ] && git add DONE.md .gitignore .claude/settings.json .claude/agents/reviewer.md .claude/hooks/require-review.py && git commit -m "Add Claude Code review gate"
 ```
